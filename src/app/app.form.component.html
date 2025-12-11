@@ -1,0 +1,60 @@
+<form #f="ngForm" (ngSubmit)="onSubmit()" class="form-container">
+  <!-- (ngSubmit only apply on type=submit button) -->
+  <h3>Enter your weights</h3>
+  <label
+    >Home Value Weight:
+    <div class="input-with-suffix">
+      <input
+        [(ngModel)]="homeValueWeight"
+        name="homeValueWeight"
+        type="number"
+        required
+      />
+      <span class="suffix">%</span>
+    </div>
+  </label>
+  <label
+    >Safety Value Weight:
+    <div class="input-with-suffix">
+      <input
+        [(ngModel)]="crimeValueWeight"
+        name="crimeValueWeight"
+        type="number"
+        required
+      />
+      <span class="suffix">%</span>
+    </div>
+  </label>
+  <span *ngIf="errorMessage" class="error-message">{{ errorMessage }}</span>
+  <button type="submit" class="calculate-button">Calculate</button>
+  <h3>Filter</h3>
+  <span class="filter-label">HSI Index</span>
+  <label
+    >Min:
+    <input
+      [(ngModel)]="minHCI"
+      [max]="maxHCI"
+      type="number"
+      name="minHCIIndex"
+      min="0"
+      max="100"
+    />
+  </label>
+  <label
+    >Max:
+    <input
+      [(ngModel)]="maxHCI"
+      [min]="minHCI"
+      type="number"
+      name="maxHCIIndex"
+      min="0"
+      max="100"
+    />
+  </label>
+  <span *ngIf="!isValidRange" class="error-message"
+    >The minimum HSI index must be less than the maximum HSI index</span
+  >
+  <button type="button" class="filter-button" [disabled]="!isValidRange" (click)="onApply()">
+    Apply Filter
+  </button>
+</form>

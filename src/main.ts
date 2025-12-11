@@ -1,6 +1,5 @@
-import { bootstrapApplication } from '@angular/platform-browser';
+import { bootstrapApplication } from '@angular/platform-browser'; // bootstrapApplication is a function that bootstraps 啟動 the application
 import { appConfig } from './app/app.config';
-import { AppComponent } from './app/app.component';
+import { AppWelcomeComponent } from './app/app.welcome.component';
 
-bootstrapApplication(AppComponent, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppWelcomeComponent, appConfig);

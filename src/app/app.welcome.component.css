@@ -1,0 +1,111 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  font-family: "Momo Trust Display", sans-serif;
+}
+
+.map-container {
+  position: relative;
+  flex: 1;
+}
+
+app-dc-map {
+  display: block;
+}
+
+.tutorial-overlay {
+  position: absolute;
+  top: 8rem;
+  left: 1rem;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 260px; /* 縮小寬度 */
+  max-width: 90vw; /* 響應式 */
+  padding: 0.9rem 1rem; /* 縮小 padding */
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgb(217, 255, 0);
+  box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0.7;
+  color: white;
+  font-family: "Momo Trust Display", sans-serif;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(6px);
+  font-size: 0.85rem; /* 縮小字體 */
+  line-height: 1.4;
+  max-height: 50vh; /* 限制最大高度 */
+  overflow-y: auto; /* 如果內容太多可以滾動 */
+}
+
+.tutorial-button {
+  position: absolute;
+  top: 8rem;
+  left: 1rem;
+  z-index: 500;
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 200;
+  background-color: rgba(10, 0, 8, 0.517);
+  color: #d9ff00;
+  border: 1px solid #d9ff00;
+  padding: 0.5rem 1rem;
+  margin: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+
+.tutorial-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+}
+
+.chat-button {
+  position: absolute;
+  bottom: 8rem;
+  right: 1.5rem;
+  z-index: 500;
+  font-family: "Momo Trust Display", sans-serif;
+  font-weight: 200;
+  background-color: rgba(10, 0, 8, 0.55);
+  color: #d9ff00;
+  border: 1px solid #d9ff00;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  letter-spacing: 0.05em;
+}
+
+.chat-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.4);
+  color: #f4ffe4;
+}
+
+.chat-overlay {
+  position: absolute;
+  bottom: 10rem;
+  right: 1.5rem;
+  z-index: 600;
+  width: min(360px, 90vw);
+  border-radius: 18px;
+  padding: 1rem 1.2rem 1.25rem;
+  background: rgba(8, 8, 18, 0.92);
+  border: 1px solid rgba(217, 255, 0, 0.6);
+  box-shadow: 0 22px 38px rgba(0, 0, 0, 0.65);
+  font-family: "Momo Trust Display", sans-serif;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(10px);
+  color: #f4ffe4;
+}
+
+.chat-overlay app-chat {
+  display: block;
+}

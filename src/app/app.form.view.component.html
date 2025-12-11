@@ -1,0 +1,65 @@
+<div class="form-container">
+  
+    <form [formGroup]="weightsForm" (ngSubmit)="onSubmitWeights()" class="section">
+  
+      <div class="form-row">
+        <div class="form-group">
+          <label>Home Value Weight (%):</label>
+          <input type="number" formControlName="homeValueWeight">
+          
+          @if (wControls['homeValueWeight'].invalid && wControls['homeValueWeight'].touched) {
+            <div class="error-msg">Please Enter 0 - 100</div>
+          }
+        </div>
+  
+        <div class="form-group">
+          <label>Safety Value Weight (%):</label>
+          <input type="number" formControlName="safetyValueWeight">
+          
+          @if (wControls['safetyValueWeight'].invalid && wControls['safetyValueWeight'].touched) {
+            <div class="error-msg">Please Enter 0 - 100</div>
+          }
+        </div>
+      </div>
+  
+      @if (weightsForm.hasError('sumNot100') && (weightsForm.touched || weightsForm.dirty)) {
+        <div class="global-error">
+          Error：The sum of these two weights should be 100% (Current total: {{ 
+            (weightsForm.get('homeValueWeight')?.value || 0) + 
+            (weightsForm.get('safetyValueWeight')?.value || 0) 
+          }}%)
+        </div>
+      }
+  
+      <button type="submit">Calculate HSI</button>
+    </form>
+  
+    <hr>
+  
+    <form [formGroup]="rangeForm" class="section">
+      <h3>HSI Filter</h3>
+  
+      <div class="form-row">
+        <div class="form-group">
+          <label>Min HSI</label>
+          <input type="number" formControlName="minHSI">
+        </div>
+  
+        <div class="form-group">
+          <label>Max HSI</label>
+          <input type="number" formControlName="maxHSI">
+        </div>
+      </div>
+  
+      @if (rangeForm.hasError('rangeInvalid') && (rangeForm.touched || rangeForm.dirty)) {
+        <div class="global-error">
+          Error：Min should not bigger than or equal to Max  
+        </div>
+      }
+  
+      <button type="button" (click)="onApplyRange()">
+        Apply    
+      </button>
+    </form>
+  
+  </div>

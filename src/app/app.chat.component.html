@@ -1,0 +1,70 @@
+<section class="chat-shell">
+  <header class="chat-header">
+    <div class="chat-title">
+      <span class="dot dot-online"></span>
+      <span>HSI Assistant</span>
+    </div>
+    <button class="chat-close" (click)="onClose()" aria-label="Close chat">
+      ×
+    </button>
+  </header>
+
+  <div class="chat-body">
+    @for (message of messages(); track message.id) {
+    <div
+      class="message"
+      [class.user-message]="message.role === 'user'"
+      [class.assistant-message]="message.role === 'assistant'"
+    >
+      <div
+        class="message-content"
+        [innerHTML]="formatMarkdown(message.content)"
+      ></div>
+      <div class="message-time">
+        {{ formatTime(message.timestamp) }}
+      </div>
+    </div>
+    }
+
+    <!-- Loading indicator -->
+    @if (isLoading()) {
+    <div class="message assistant-message loading">
+      <div class="message-content">
+        <span class="typing-indicator">Thinking...</span>
+      </div>
+    </div>
+    }
+
+    <!-- Error message -->
+    @if (errorMessage()) {
+    <div class="message error-message">
+      <div class="message-content">⚠️ {{ errorMessage() }}</div>
+    </div>
+    }
+  </div>
+
+  <footer class="chat-footer">
+    <form [formGroup]="messageForm" (ngSubmit)="onSubmit()" class="chat-form">
+      <input
+        type="text"
+        class="chat-input"
+        formControlName="message"
+        placeholder="Ask me"
+        (keydown)="onKeyDown($event)"
+        [disabled]="isLoading()"
+      />
+
+      @if (messageControl?.invalid && messageControl?.touched) {
+      <div class="error-msg">Please enter a message</div>
+      }
+
+      <button
+        type="submit"
+        class="chat-send"
+        [disabled]="isLoading() || messageForm.invalid"
+      >
+        Send
+      </button>
+    </form>
+  </footer>
+</section>

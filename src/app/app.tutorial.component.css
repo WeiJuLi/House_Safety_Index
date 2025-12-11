@@ -1,0 +1,47 @@
+:host {
+  position: relative;
+  display: block;
+}
+
+.tutorial-close-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 1.8rem; /* 稍微縮小 */
+  height: 1.8rem; /* 稍微縮小 */
+  color: #d9ff00;
+  font-size: 1rem; /* 縮小字體 */
+  font-family: "Momo Trust Display", sans-serif;
+  display: flex;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  background-color: transparent;
+}
+
+/* 標題樣式 */
+:host h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem; /* 縮小標題 */
+  font-weight: 500;
+  color: #d9ff00;
+  line-height: 1.3;
+}
+
+/* 段落樣式 */
+:host p {
+  margin: 0.4rem 0; /* 縮小間距 */
+  font-size: 0.85rem; /* 縮小字體 */
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.tutorial-close-button:hover {
+  transform: translateY(-1px);
+}
+
+.tutorial-close-button:active {
+  transform: translateY(0);
+}

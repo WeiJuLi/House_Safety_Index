@@ -1,0 +1,143 @@
+.form-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 250px;
+    padding: 1.5rem 1.5rem;
+    border-radius: 16px;
+    color: white;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgb(217, 255, 0);
+    box-shadow: 0 18px 30px rgba(0, 0, 0, 0.55);
+  }
+  
+
+  .section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  
+
+  .form-row {
+    display: flex;
+    gap: 1rem;
+    width: 100%;
+  }
+  
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    width: 100%;
+  }
+  
+
+  label {
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    font-family: "Momo Trust Display", sans-serif;
+    letter-spacing: 0.05em;
+  }
+  
+
+  input {
+    color: black;
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    background-color: white;
+    font-size: 0.9rem;
+    box-sizing: border-box;
+  }
+  
+  input:focus {
+    outline: none;
+    border-color: rgb(217, 255, 0);
+    box-shadow: 0 0 0 2px rgba(217, 255, 0, 0.2);
+  }
+  
+  input:disabled {
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: not-allowed;
+  }
+  
+
+  .error-msg {
+    color: red;
+    font-size: 0.8rem;
+    font-weight: 200;
+    font-family: "Momo Trust Display", sans-serif;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+  }
+  
+
+  .global-error {
+    color: red;
+    font-size: 0.8rem;
+    font-weight: 200;
+    font-family: "Momo Trust Display", sans-serif;
+    letter-spacing: 0.05em;
+    margin-top: 0.5rem;
+    padding: 0.5rem;
+    background-color: rgba(255, 0, 0, 0.1);
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 4px;
+  }
+  
+
+  h3 {
+    color: #d9ff00;
+    font-size: 1rem;
+    font-weight: 500;
+    font-family: "Momo Trust Display", sans-serif;
+    letter-spacing: 0.05em;
+    margin: 0;
+    margin-bottom: 0.5rem;
+  }
+  
+
+  hr {
+    border: none;
+    border-top: 1px solid rgba(217, 255, 0, 0.3);
+    margin: 0.75rem 0;
+  }
+  
+
+  button {
+    width: 100%;
+    background-color: #d9ff00;
+    color: black;
+    border: none;
+    padding: 0.5rem 1rem;
+    margin-top: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    font-family: "Momo Trust Display", sans-serif;
+    font-weight: 200;
+    text-transform: uppercase;
+  }
+  
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    background-color: #b3d900;
+  }
+  
+  button:active:not(:disabled) {
+    transform: translateY(0);
+  }
+  
+  button:disabled {
+    background-color: rgba(217, 255, 0, 0.5);
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
